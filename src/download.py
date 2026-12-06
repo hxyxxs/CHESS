@@ -9,7 +9,7 @@ def archive_url(year: int, month: int) -> str:
     name = archive_name(year, month)
     return f"https://database.lichess.org/standard/{name}"
 OUTPUT_PATH = Path(__file__).resolve().parent.parent/ "data" / "raw" / "games.pgn.zst"
-def download(url:str, output_path:str | Path)->None:
+def  download(url:str, output_path:str | Path)->None:
     output_path = Path(output_path)
     temp_path = output_path.with_suffix(output_path.suffix + ".part")
     try:
@@ -50,5 +50,5 @@ def download(url:str, output_path:str | Path)->None:
         temp_path.unlink(missing_ok=True)
     print("DONE")
 if __name__ == "__main__":
-    download("https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst", OUTPUT_PATH)
+    download(archive_url(2013, 1), OUTPUT_PATH)
 
