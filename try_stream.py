@@ -5,6 +5,7 @@ import zstandard
 import requests
 from contextlib import contextmanager
 from io import StringIO
+from src.parse_game import parse_game
 
 def preview_games(year:int, month:int, limit:int) ->None:
     with open_archive_text(year,month) as text:
@@ -12,6 +13,7 @@ def preview_games(year:int, month:int, limit:int) ->None:
             game = chess.pgn.read_game(text)
             if game is None:
                 break
+            print(parse_game(game))
 @contextmanager
 def open_archive_text(year:int, month:int) -> None:
     with requests.get(archive_url(year,month), stream = True, timeout = 30) as response:
